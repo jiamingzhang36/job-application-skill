@@ -1,0 +1,13 @@
+# Personal data never belongs in this repo
+profile.md
+*.pdf
+*.docx
+applications/
+resumes/
+documents/
+transcripts/
+samples/
+tracker.xlsx
+*追踪*.xlsx
+.DS_Store
+__pycache__/
