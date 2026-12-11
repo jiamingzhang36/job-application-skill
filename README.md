@@ -36,10 +36,10 @@ Copy or clone the folder into your agent's skills directory:
 
 ```bash
 # Claude Code
-git clone <this-repo-url> ~/.claude/skills/job-application
+git clone https://github.com/jiamingzhang36/job-application-skill.git ~/.claude/skills/job-application
 
 # Codex
-git clone <this-repo-url> ~/.codex/skills/job-application
+git clone https://github.com/jiamingzhang36/job-application-skill.git ~/.codex/skills/job-application
 ```
 
 Then set up a workspace folder for your own materials (keep it **outside** this repo):
