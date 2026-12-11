@@ -61,6 +61,28 @@ It can also **search for similar roles** and report which ones are actually open
 
 All your personal data lives in **one file on your machine** (`profile.md`). The skill itself contains none.
 
+## How it compares
+
+Most open-source job tools, such as [AIHawk](https://github.com/feder-cr/jobs_applier_ai_agent_aihawk) and [ApplyPilot](https://github.com/ibarrajo/ApplyPilot), are built for **volume**: discover many jobs, tailor, and submit automatically. This skill is built for **accuracy**: fewer, better applications, each one checked by you.
+
+| | Auto-apply bots | This skill |
+| --- | --- | --- |
+| Goal | Apply to as many jobs as possible | Get each application right |
+| Final submit | Automatic | Always you |
+| Eligibility (sponsorship, graduation window, closed postings) | Usually not checked | Checked first; stops if you don't qualify |
+| Resume tailoring | Rewritten to match the job | Only from facts you wrote down |
+| Setup | Separate app, API keys, config | One `SKILL.md` inside the agent you already use |
+| License | Varies (AGPL, custom) | MIT |
+
+**Choose this skill if** you apply to a focused list of roles where mistakes are costly: research internships, PhD roles, positions with visa questions, or employers that limit how many applications you can send.
+
+**Choose an auto-apply bot if** you need to send hundreds of applications and accept less control over each one.
+
+Trade-offs to know about:
+- It is slower per application, because you review each form.
+- It doesn't crawl job boards on a schedule; you ask it to search.
+- It needs an agent with a browser tool.
+
 ## Quick start
 
 **1. Install the skill**
@@ -164,5 +186,7 @@ Issues and pull requests are welcome, especially new entries for `references/por
 4. **记录：** 你确认提交后，再更新投递追踪表。改之前先备份，改完逐格比对。
 
 **它不会做的事：** 点最终提交、编造经历、输入密码或验证码、替你同意条款或签名。
+
+**和其他开源项目的区别：** AIHawk、ApplyPilot 这类工具主打全自动海投，这个 skill 主打精投加人工把关。它先查资格，比如签证担保、毕业时间、岗位是否已关闭，只用你自己写的经历，最终由你本人提交。它适合投研究型实习、PhD 岗位、涉及签证问题或限制投递次数的岗位，不适合一天投几百份。
 
 **安装：** 用上面的 `git clone` 命令装到 `~/.claude/skills/` 或 `~/.codex/skills/` 下。然后把 `templates/profile.example.md` 复制到你自己的工作目录，改名为 `profile.md` 并填好。个人信息只存在你本地的这个文件里，不会进仓库。
