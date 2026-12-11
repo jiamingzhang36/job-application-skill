@@ -27,8 +27,8 @@ General:
 
 - Prefer a field's accessible reference (from a page-structure read or a find query) over screen coordinates. Use coordinates only after a fresh screenshot.
 - Custom dropdowns (comboboxes) usually need click, type a filter, then click the matching option. Verify the stored value afterwards; typing alone often leaves the field empty.
-- After any page change, re-read the field values with a short script (`input.value` for visible inputs) and compare with what you meant to enter.
-- Never trigger native file pickers. Locate the hidden `<input type="file">` and upload into it directly.
+- Recheck the visible saved values after a page change or resume reparse.
+- Use the browser tool’s supported file upload flow. Confirm that the intended filename is visible, including on the review page when available.
 - Decline optional cookies; strictly necessary cookies are fine.
 
 Portal-specific:
@@ -36,9 +36,11 @@ Portal-specific:
 - **Oracle HCM candidate experience.**
   - Sign-in is by email plus an emailed one-time code. The user enters the code.
   - The form usually has four sections: personal info, application questions, experience, and documents plus self-identification. A second application in the same account reuses the profile, but the application questions may not carry over.
-  - Replacing the resume on a later application changes the profile's default resume. The earlier submitted application keeps its own file.
+  - Replacing a resume may change the profile default. Verify the file shown on the current application and avoid assuming how earlier submissions are stored.
   - After the submit button there may be a **"You're almost done" verification-code step**. The application is not submitted until that code is entered.
-- **Greenhouse.** One page. Custom questions appear at the end, and location or education choices can reveal further required fields. Check every required field once more after the last selection.
+- **Greenhouse.** A single-page form may be the last screen before submission. Verify the visible form when there is no preview. Check job-specific questions below the generic resume and education sections for required attachments, duplicate school fields or conditional inputs. Scope each attachment to its own upload group and verify each filename.
+- **iCIMS.** Upload the resume before completing the rest of the profile if parsing can replace data. After parsing, recheck separate attachments and fields. Read the progress indicator to distinguish an intermediate "Submit Profile" button from final application submission.
+- **Amazon A to Z.** A new requisition can reuse prior profile answers and the prior resume. Verify the job number, PDF filename, and expected graduation date in the final preview. Revisit any answer changed by a recent submission, such as previous applications to the company.
 - **Workday.** You need an account per employer. Uploading a resume can trigger an auto-parse that overwrites entered fields; re-check address and education afterwards.
 - **Airtable forms** (some companies use them for supplemental questions). Rich-text fields are content-editable: click and type rather than setting a value. Radio options are list items with `role=radio`. The upload input only appears after you click the drop zone, and you must click the upload confirmation after choosing the file.
 - **Microsoft, Google and similar** require their own account sign-in. Stop and hand over; do not try workarounds.

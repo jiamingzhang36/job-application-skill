@@ -21,7 +21,7 @@ Write one only when the posting requires it or the user asks.
 1. Save the plain-text body with a blank line between paragraphs (`cover_letter_text.txt` in the role folder).
 2. Run:
    ```bash
-   python3 scripts/render_cover_letter.py --profile profile.md --body path/to/cover_letter_text.txt --out "path/to/First_Last_Employer_Cover_Letter.pdf"
+   python3 "$skill_dir/scripts/render_cover_letter.py" --profile profile.md --body path/to/cover_letter_text.txt --out "path/to/First_Last_Employer_Cover_Letter.pdf"
    ```
-   The script fills `templates/cover-letter.tex`, escapes LaTeX special characters and compiles in a temporary directory. It needs `pdflatex`, `xelatex` or `tectonic`.
+   Set `skill_dir` to the installed skill folder. The script fills `templates/cover-letter.tex`, escapes LaTeX special characters and compiles in a temporary directory. It needs `pdflatex`, `xelatex` or `tectonic`.
 3. Reopen the PDF. Check that it is one page, that its text can be extracted (`pdftotext`), that it names the right employer and role, and that it has no placeholders, stale names, or duplicated header or signature.

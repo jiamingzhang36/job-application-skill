@@ -23,11 +23,12 @@ If the user already has a tracker, use its columns and conventions instead, and 
 
 1. Copy the workbook to a temporary backup before editing.
 2. Match the existing row on employer and requisition ID. Without an ID, match on employer, title, location and hiring season. Ask if more than one row matches.
-3. Add new rows inside the table and extend the table range if needed. Copy the style of an existing data row.
+3. Use the template’s blank first data row for the first application. For later applications, add a row inside the table and copy the style of an existing data row.
 4. Append to Notes with a date prefix; never erase earlier history.
 5. A rejection sets Status to Rejected and Last update to the email date, and clears Next step.
 6. Leave a cell blank rather than guessing. For example, if the deadline column needs a time but the posting gives only a date, put the date in Notes.
-7. Afterwards, compare the backup with the saved file cell by cell and confirm that only the intended cells changed. Keep formulas, filters, validation and hyperlinks intact.
-8. Never write grades, ID numbers or full contact details into the tracker.
+7. Keep the user's display order. For a tracker ordered by submission date, sort by that date alone, keep the existing order for ties, and place undated records last. A status update changes the last update date and preserves the submission date.
+8. Reopen the saved workbook. Confirm the intended row, table and filter ranges, and preserved formulas, validation, dates and hyperlinks. Compare records by their application key if rows were sorted.
+9. Omit grades, personal identification numbers and full contact details from the tracker.
 
-With Python, `openpyxl` covers all of this. Set `ws.tables["ApplicationLog"].ref` when you extend the table.
+When extending a native Excel table, update its range and the table filter range together. Check the saved workbook for features the editing tool may not preserve.

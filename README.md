@@ -1,192 +1,66 @@
-<div align="center">
+# Job Application Skill
 
-# job-application
+Paste a job posting into Codex or Claude Code. The skill checks the official listing, prepares your materials, and prefills the application for you to review and submit.
 
-**Paste a job link. Your AI agent checks whether you qualify, prepares your materials, and fills out the application form. You review it and click submit.**
+[Quick start](#quick-start) · [What it covers](#what-it-covers) · [中文](#中文说明) · [MIT license](LICENSE)
 
-An open-source skill for [Claude Code](https://claude.com/claude-code), Codex, and other agents that load `SKILL.md` skills.
+## What it covers
 
-[English](#why) · [中文](#中文介绍)
-
-</div>
-
----
-
-## Why
-
-Applying for internships and jobs is mostly repetitive work. You retype the same address into a different portal every time, pick a resume, fight dropdowns, and update a spreadsheet afterwards. Plenty can go wrong along the way:
-
-- You spend an hour on an application, then find the line *"must not require sponsorship now or in the future"*.
-- The posting you found on a job board closed two months ago.
-- You upload last week's resume, which still names the wrong company.
-- You click submit, close the tab, and never notice the email verification step that actually completes the application.
-
-This skill hands the tedious parts to your agent and keeps every decision with you.
-
-## What it does
-
-```
- you: "Apply to this: https://jobs.example.com/12345"
-   │
-   ▼
- 1. VERIFY     finds the official posting, checks degree level, graduation window,
-               sponsorship, location, deadline and application caps
-               → stops early if you're not eligible
-   │
-   ▼
- 2. PREPARE    picks the right resume variant or tailors a copy from your own facts,
-               writes a one-page cover letter if required, drafts answers to the short questions
-   │
-   ▼
- 3. PREFILL    fills the form in your own browser, uploads files, checks every page
-               → hands back to you before sign-in, verification codes, terms, signature, submit
-   │
-   ▼
- 4. LOG        after you confirm you submitted, adds a row to your tracker spreadsheet
-               (backed up first, every change checked)
-```
-
-It can also **search for similar roles** and report which ones are actually open and which you qualify for, with links to the official postings.
-
-## Built to be trusted
-
-| The agent will | The agent will never |
+| Step | What the skill does |
 | --- | --- |
-| Check eligibility before doing any work | Click the final submit button |
-| Use only facts you wrote down | Invent experience, metrics or motivation |
-| Show you every answer it entered | Enter passwords or verification codes |
-| Leave uncertain questions blank and ask | Accept terms, e-signatures or attestations for you |
-| Use your saved self-ID choices, otherwise "prefer not to say" | Guess at personal or demographic answers |
-| Back up your tracker and check every edit | Log an application you haven't confirmed |
+| Check the posting | Verifies the requisition, deadline, location, eligibility, work authorization wording, and required files. |
+| Prepare materials | Chooses a resume or saves a tailored copy, drafts required letters and form answers, and checks requested supporting files. |
+| Prepare the application | Prefills the employer form in your browser or drafts an email with the exact attachments. You submit web applications and approve any email send. |
+| Track the result | Records confirmed submissions and later updates such as assessments, interviews, and rejections. |
 
-All your personal data lives in **one file on your machine** (`profile.md`). The skill itself contains none.
-
-## How it compares
-
-Most open-source job tools, such as [AIHawk](https://github.com/feder-cr/jobs_applier_ai_agent_aihawk) and [ApplyPilot](https://github.com/ibarrajo/ApplyPilot), are built for **volume**: discover many jobs, tailor, and submit automatically. This skill is built for **accuracy**: fewer, better applications, each one checked by you.
-
-| | Auto-apply bots | This skill |
-| --- | --- | --- |
-| Goal | Apply to as many jobs as possible | Get each application right |
-| Final submit | Automatic | Always you |
-| Eligibility (sponsorship, graduation window, closed postings) | Usually not checked | Checked first; stops if you don't qualify |
-| Resume tailoring | Rewritten to match the job | Only from facts you wrote down |
-| Setup | Separate app, API keys, config | One `SKILL.md` inside the agent you already use |
-| License | Varies (AGPL, custom) | MIT |
-
-**Choose this skill if** you apply to a focused list of roles where mistakes are costly: research internships, PhD roles, positions with visa questions, or employers that limit how many applications you can send.
-
-**Choose an auto-apply bot if** you need to send hundreds of applications and accept less control over each one.
-
-Trade-offs to know about:
-- It is slower per application, because you review each form.
-- It doesn't crawl job boards on a schedule; you ask it to search.
-- It needs an agent with a browser tool.
+Browser interaction requires an agent with browser access. Without it, the skill can still prepare the files and a reviewable answer list. Email sending requires an available email connector and your approval of the reviewed message.
 
 ## Quick start
 
-**1. Install the skill**
+Choose one install location. If you already have a skill with the same name, keep that folder and test this copy in a separate workspace.
 
-```bash
-# Claude Code
-git clone https://github.com/jiamingzhang36/job-application-skill.git ~/.claude/skills/job-application
-
+```sh
 # Codex
-git clone https://github.com/jiamingzhang36/job-application-skill.git ~/.codex/skills/job-application
+skill_dir="$HOME/.agents/skills/job-application"
+
+# Claude Code users use this line instead
+# skill_dir="$HOME/.claude/skills/job-application"
+
+mkdir -p "$(dirname "$skill_dir")" "$HOME/Applications"
+git clone https://github.com/jiamingzhang36/job-application-skill.git "$skill_dir"
+cp -n "$skill_dir/templates/profile.example.md" "$HOME/Applications/profile.md"
+cp -n "$skill_dir/templates/tracker_template.xlsx" "$HOME/Applications/tracker.xlsx"
+cd "$HOME/Applications"
+cp -n "$skill_dir/.gitignore" .gitignore
 ```
 
-**2. Create your workspace and profile**
+Edit `profile.md` with your own answers and the paths to your resume and facts file. If this workspace already has a `.gitignore`, merge the private-file patterns into it. Open the workspace in your agent and start a new session if the skill does not appear. See the [Codex skill guide](https://learn.chatgpt.com/docs/build-skills) and [Claude Code skill guide](https://code.claude.com/docs/en/skills).
 
-```bash
-mkdir -p ~/Applications
-cp ~/.claude/skills/job-application/templates/profile.example.md ~/Applications/profile.md
-```
+Try one of these prompts:
 
-Fill in `profile.md` once. It holds your contact details, graduation date, work authorization answers, standing answers ("how did you hear about us"), self-ID choices, and the paths to your resume PDFs and facts file.
+- “Use the job-application skill for this posting. Tailor a copy of my resume and stop at the review page.”
+- “I submitted Acme requisition 12345 today. Update my tracker.”
+- “Acme declined requisition 12345. Record the result and keep the original submission date.”
 
-**3. Talk to your agent from that folder**
+Example handoff for a fictional role:
 
-```
-> Apply to this: https://job-boards.greenhouse.io/acme/jobs/123
-> Find PhD data science internships at banks that are still open and that I'm eligible for
-> I submitted it
-> Got a rejection from Acme for req 123
-```
+> **Acme · Research Intern (12345)**
+>
+> The posting asks for a resume and transcript. The tailored resume and approved transcript are visible on the review page. The graduation month needs your confirmation. Your application is still a draft.
 
-### Requirements
+## Optional tools
 
-- An agent with a browser tool that can act in your own browser session (for example Claude in Chrome).
-- Python 3 with `openpyxl`, for the tracker.
-- A LaTeX engine (`pdflatex`, `xelatex` or `tectonic`) and poppler (`pdftotext`, `pdfinfo`), for cover letters.
+- **PDF cover letters.** The included renderer uses Python 3.10+ and a LaTeX engine. Use Poppler’s `pdfinfo` and `pdftotext` to check the output.
+- **Excel tracking.** Copy the blank workbook, use your own tracker, or regenerate the template with `python scripts/make_tracker_template.py` and `openpyxl`.
 
-## What's inside
+## Privacy and contributions
 
-```
-├── SKILL.md                      the workflow the agent follows
-├── references/
-│   ├── portals.md                public job APIs + form quirks: Greenhouse, Lever, Ashby,
-│   │                             Oracle HCM, Workday, Airtable, ...
-│   ├── cover-letter.md           how letters are written and checked
-│   └── tracker.md                tracker columns and safe-editing rules
-├── templates/
-│   ├── profile.example.md        your answers to the questions every form asks
-│   ├── cover-letter.tex          one-page LaTeX letter
-│   └── tracker_template.xlsx     empty tracker (Excel table + status dropdown)
-└── scripts/
-    ├── render_cover_letter.py    plain text → escaped LaTeX → one-page PDF
-    └── make_tracker_template.py  regenerates the tracker template
-```
+Keep real profiles, application materials, receipts, and trackers in your private workspace. Your agent reads the files you allow it to access, and employers receive the information entered or uploaded to their forms. Review your agent’s own data settings before sharing personal documents. Use synthetic data in bug reports and examples.
 
-`references/portals.md` holds lessons from real application runs. Some examples:
+Report portal issues with the field label, observed behavior, and a sanitized example. Links to the main references are available in [SKILL.md](SKILL.md).
 
-- Some portals add a verification code after the submit button, and the application isn't complete until you enter it.
-- Uploading a new resume to a later application can replace the default resume saved in your profile.
-- Many employers cap how many roles you can apply to per season or per 30 days.
+## 中文说明
 
-## FAQ
+把岗位链接发给 Codex 或 Claude Code。助手会核对官网岗位和资格、准备简历和求职信、预填表单，并在你确认投递后更新追踪表。网页申请由你审核并提交。官方允许邮件投递时，助手先给你核对收件人、正文和附件。
 
-**Does it submit applications automatically?**
-No, by design. It stops at the last screen before submission. You review everything and submit it yourself.
-
-**Will it make up experience to match a job?**
-No. Every resume line and every cover letter sentence must come from your facts file or your own words. It also keeps prototypes separate from finished work, and team results separate from your own contribution.
-
-**Where does my data go?**
-Your profile, resumes and tracker stay in your own folder. The repository's `.gitignore` blocks common personal files so you don't commit them by accident.
-
-**Is it only for PhD students or the US?**
-No. The workflow is general. The examples lean toward US internship forms (work authorization, voluntary self-ID) because that is where the skill was first used.
-
-## Contributing
-
-Issues and pull requests are welcome, especially new entries for `references/portals.md`: an applicant system's public job API, or a form behavior that trips agents up. Please don't include anyone's personal data in issues or examples.
-
-## License
-
-[MIT](LICENSE)
-
----
-
-## 中文介绍
-
-**贴一个岗位链接，AI 助手先帮你核对资格，再准备材料、填好申请表，最后由你检查并点提交。**
-
-这是一个给 Claude Code、Codex 等 AI 助手用的求职申请 skill。
-
-**解决什么问题：** 网申大多是重复劳动，而且容易踩坑。比如：
-- 填了一个小时，才发现岗位不提供签证担保。
-- 招聘网站上的岗位其实早就关了。
-- 传错了简历版本。
-- 点了提交就关页面，漏掉了最后的邮箱验证码，申请其实没交上。
-
-**它会做的事：**
-1. **核对：** 找到官网岗位，查学位、毕业时间、签证担保、地点、截止日期和投递次数上限。不符合就直接告诉你。
-2. **准备：** 选简历或改写简历，按需写一页求职信，起草简答题。所有内容只来自你自己写的经历。
-3. **预填：** 在你自己的浏览器里填表、上传文件，逐页核对。
-4. **记录：** 你确认提交后，再更新投递追踪表。改之前先备份，改完逐格比对。
-
-**它不会做的事：** 点最终提交、编造经历、输入密码或验证码、替你同意条款或签名。
-
-**和其他开源项目的区别：** AIHawk、ApplyPilot 这类工具主打全自动海投，这个 skill 主打精投加人工把关。它先查资格，比如签证担保、毕业时间、岗位是否已关闭，只用你自己写的经历，最终由你本人提交。它适合投研究型实习、PhD 岗位、涉及签证问题或限制投递次数的岗位，不适合一天投几百份。
-
-**安装：** 用上面的 `git clone` 命令装到 `~/.claude/skills/` 或 `~/.codex/skills/` 下。然后把 `templates/profile.example.md` 复制到你自己的工作目录，改名为 `profile.md` 并填好。个人信息只存在你本地的这个文件里，不会进仓库。
+按上面的命令安装，然后在自己的申请工作区填写 `profile.md`。个人资料、成绩单和投递记录放在私有工作区。浏览器和邮箱能力取决于你使用的客户端。

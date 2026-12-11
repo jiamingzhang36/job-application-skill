@@ -61,7 +61,8 @@ def main():
     ap.add_argument("--profile")
     ap.add_argument("--name")
     ap.add_argument("--contact")
-    ap.add_argument("--date", default=datetime.date.today().strftime("%B %-d, %Y"))
+    today = datetime.date.today()
+    ap.add_argument("--date", default=f"{today:%B} {today.day}, {today.year}")
     args = ap.parse_args()
 
     name, contact = ("", "")
@@ -73,12 +74,17 @@ def main():
         sys.exit("Name missing: pass --name or a profile with a Contact section.")
 
     body = pathlib.Path(args.body).read_text(encoding="utf-8").strip()
+    if not body:
+        sys.exit("Cover letter body is empty.")
     paragraphs = [" ".join(p.split()) for p in re.split(r"\n\s*\n", body) if p.strip()]
-    tex = (TEMPLATE.read_text(encoding="utf-8")
-           .replace("<<NAME>>", escape(name))
-           .replace("<<CONTACT>>", escape(contact))
-           .replace("<<DATE>>", escape(args.date))
-           .replace("<<BODY>>", "\n\n".join(escape(p) for p in paragraphs)))
+    values = {
+        "NAME": escape(name),
+        "CONTACT": escape(contact),
+        "DATE": escape(args.date),
+        "BODY": "\n\n".join(escape(p) for p in paragraphs),
+    }
+    tex = re.sub(r"<<(NAME|CONTACT|DATE|BODY)>>", lambda match: values[match[1]],
+                 TEMPLATE.read_text(encoding="utf-8"))
 
     engine = find_engine()
     out = pathlib.Path(args.out).resolve()

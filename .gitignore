@@ -1,5 +1,11 @@
 # Personal data never belongs in this repo
 profile.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
 *.pdf
 *.docx
 applications/
@@ -8,6 +14,9 @@ documents/
 transcripts/
 samples/
 tracker.xlsx
+tracker*.backup.xlsx
+*.xlsx
+!templates/tracker_template.xlsx
 *追踪*.xlsx
 .DS_Store
 __pycache__/

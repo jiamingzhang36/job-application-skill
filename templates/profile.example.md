@@ -15,27 +15,30 @@ Copy this file to `profile.md` in your workspace root and fill it in. It stays o
 ## Education
 
 - Current program: PhD in Economics, Example University
+- Program start month and year: ask
 - Expected graduation: May 2028
+- Cumulative GPA for current program and scale (if needed): ask
 - Earlier degrees: B.S. Economics, Example College, 2023
 
 ## Work authorization
 
-- Authorized to work in the U.S. for this internship: Yes (F-1 CPT)
-- Will need sponsorship now or in the future: Yes
-- Answer for "What immigration support would you require?": F-1 student; CPT for the internship. For full-time employment, OPT/STEM OPT followed by H-1B sponsorship.
-- Veteran / served in the armed forces: No
+- Country or region of authorization: ask
+- Current authorization and any relevant dates or restrictions: ask
+- Future sponsorship needs: ask
+- Authorized answers for specific question wording: ask
+- Veteran / served in the armed forces: ask
 
 ## Standing answers
 
-- How did you hear about this role: Employer careers website
-- Willing to relocate: Yes
+- How did you hear about this role: ask
+- Willing to relocate: ask
 - Preferred locations: ask
-- Earliest start date: May 2027
+- Earliest start date: ask
 - Marketing emails / talent community: leave unchecked
 
 ## Voluntary self-identification
 
-Use the exact option shown here, or `prefer not to say`. Questions not listed are answered "I do not wish to answer".
+Replace each placeholder with your own choice, or leave it as `ask`. For unspecified optional questions, leave the field blank unless the applicant has chosen a decline default.
 
 - Gender: prefer not to say
 - Race / ethnicity: prefer not to say
