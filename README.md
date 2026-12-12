@@ -2,6 +2,8 @@
 
 Paste a job posting into Codex or Claude Code. The skill checks the official listing, prepares your materials, and prefills the application for you to review and submit.
 
+Free and open source. No extra service or API key beyond the agent you already use.
+
 [Quick start](#quick-start) · [What it covers](#what-it-covers) · [中文](#中文说明) · [MIT license](LICENSE)
 
 ## What it covers
@@ -51,7 +53,7 @@ Example handoff for a fictional role:
 ## Optional tools
 
 - **PDF cover letters.** The included renderer uses Python 3.10+ and a LaTeX engine. Use Poppler’s `pdfinfo` and `pdftotext` to check the output.
-- **Excel tracking.** Copy the blank workbook, use your own tracker, or regenerate the template with `python scripts/make_tracker_template.py` and `openpyxl`.
+- **Excel tracking.** Copy the blank workbook, use your own tracker, or regenerate the template with `python3 "$skill_dir/scripts/make_tracker_template.py"` (requires `openpyxl`; `skill_dir` is set in the quick start).
 
 ## Privacy and contributions
 
@@ -60,6 +62,8 @@ Keep real profiles, application materials, receipts, and trackers in your privat
 Report portal issues with the field label, observed behavior, and a sanitized example. Links to the main references are available in [SKILL.md](SKILL.md).
 
 ## 中文说明
+
+免费开源。除了你已经在用的 AI 助手，不需要其他服务或 API 密钥。
 
 把岗位链接发给 Codex 或 Claude Code。助手会核对官网岗位和资格、准备简历和求职信、预填表单，并在你确认投递后更新追踪表。网页申请由你审核并提交。官方允许邮件投递时，助手先给你核对收件人、正文和附件。
 
